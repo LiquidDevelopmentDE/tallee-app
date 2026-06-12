@@ -10,21 +10,23 @@ class PlayerTile extends StatelessWidget {
     this.icon,
     this.onIconTap,
     this.onTileTap,
+    this.backgroundColor,
   });
 
   final Player player;
   final IconData? icon;
   final VoidCallback? onIconTap;
   final VoidCallback? onTileTap;
+  final Color? backgroundColor;
 
   @override
   Widget build(BuildContext context) {
     return TextIconTile(
-      text: player.name,
       highlighted: player.deleted,
-      suffixText: getNameCountText(player),
       onIconTap: onIconTap,
       onTileTap: onTileTap,
+      backgroundColor: backgroundColor,
+      content: buildUnitNameWidget(player, highlighted: [player.deleted]),
     );
   }
 }
