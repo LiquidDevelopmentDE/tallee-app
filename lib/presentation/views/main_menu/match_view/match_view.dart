@@ -30,7 +30,7 @@ class MatchView extends StatefulWidget {
 
 class _MatchViewState extends State<MatchView> {
   late final AppDatabase db;
-  late final MatchSearchProvider _searchProvider;
+  late final MatchSearchProvider searchProvider;
   bool isLoading = true;
 
   TextEditingController searchBarController = TextEditingController();
@@ -67,8 +67,8 @@ class _MatchViewState extends State<MatchView> {
   void initState() {
     super.initState();
     db = Provider.of<AppDatabase>(context, listen: false);
-    _searchProvider = Provider.of<MatchSearchProvider>(context, listen: false);
-    _searchProvider.addListener(_handleSearchToggle);
+    searchProvider = Provider.of<MatchSearchProvider>(context, listen: false);
+    searchProvider.addListener(handleSearchToggle);
 
     Once.runOnce(
       'exampleStats',
@@ -82,7 +82,7 @@ class _MatchViewState extends State<MatchView> {
 
   @override
   void dispose() {
-    _searchProvider.removeListener(_handleSearchToggle);
+    searchProvider.removeListener(handleSearchToggle);
     searchBarController.dispose();
     super.dispose();
   }
@@ -270,12 +270,12 @@ class _MatchViewState extends State<MatchView> {
     });
   }
 
-  void _handleSearchToggle() {
+  void handleSearchToggle() {
     if (!mounted) {
       return;
     }
 
-    if (!_searchProvider.isSearching) {
+    if (!searchProvider.isSearching) {
       searchBarController.clear();
     }
   }
