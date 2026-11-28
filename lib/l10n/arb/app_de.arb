@@ -159,7 +159,7 @@
   "file_share_instruction": "Teile Spiel-Daten manuell in einer Datei für eine vollständig lokale Übertragung.",
   "filter": "Filter",
   "finished_matches": "Beendete Spiele",
-  "format_exception": "Formatfehler (siehe Konsole)",
+  "format_exception": "Formatfehler",
   "game": "Spielvorlage",
   "game_associated": "Spielvorlage erfolgreich verknüpft",
   "game_deleted": "Spielvorlage gelöscht",

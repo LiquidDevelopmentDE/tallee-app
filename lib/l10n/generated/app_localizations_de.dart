@@ -431,7 +431,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get finished_matches => 'Beendete Spiele';
 
   @override
-  String get format_exception => 'Formatfehler (siehe Konsole)';
+  String get format_exception => 'Formatfehler';
 
   @override
   String get game => 'Spielvorlage';

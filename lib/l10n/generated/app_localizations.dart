@@ -828,7 +828,7 @@ abstract class AppLocalizations {
   /// No description provided for @format_exception.
   ///
   /// In en, this message translates to:
-  /// **'Format Exception (see console)'**
+  /// **'Format Exception'**
   String get format_exception;
 
   /// No description provided for @game.
