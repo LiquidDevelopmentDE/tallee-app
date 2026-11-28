@@ -32,8 +32,8 @@ final news = {
       'en': 'Improvements & Fixes',
     },
     localizedText: {
-      'de': 'Optimiertes **Scrollverhalten**, verbesserte **Filteranzeigen** sowie **Fehlerbehebungen** bei Gruppen und der Spielerauswahl.',
-      'en': 'Optimized **scrolling behavior**, improved **empty filter screens**, and **bug fixes** for groups and player selection.',
+      'de': 'Optimiertes **Scrollverhalten**, verbesserte **Filteranzeigen** sowie **Fehlerbehebungen** bei Gruppen, der Spielerauswahl und dem Empfangen von Spielen per Token.',
+      'en': 'Optimized **scrolling behavior**, improved **empty filter screens**, and **bug fixes** for groups, player selection and receiving games via token.',
     },
   ),
   NewsItem(
