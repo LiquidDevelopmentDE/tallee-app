@@ -14,7 +14,7 @@ jobs:
   bump_build_number:
     name: "Bump build number"
     runs-on: ubuntu-latest
-    if: gitea.actor != 'actions'
+    if: gitea.actor != 'actions' && gitea.ref_name == 'development'
     env:
       BRANCH_NAME: ${{ gitea.ref_name }}
     steps:
