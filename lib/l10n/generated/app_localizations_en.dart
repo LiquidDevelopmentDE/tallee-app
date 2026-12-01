@@ -318,9 +318,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enable => 'Enable';
 
   @override
-  String get reset_filter => 'Reset Filter';
-
-  @override
   String get end_match => 'End Match';
 
   @override
@@ -891,6 +888,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get required => 'required';
+
+  @override
+  String get reset_filter => 'Reset Filter';
 
   @override
   String get results => 'Results';
