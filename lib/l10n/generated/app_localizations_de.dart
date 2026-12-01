@@ -323,9 +323,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get enable => 'Aktivieren';
 
   @override
-  String get reset_filter => 'Filter zurücksetzen';
-
-  @override
   String get end_match => 'Spiel beenden';
 
   @override
@@ -904,6 +901,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get required => 'erforderlich';
+
+  @override
+  String get reset_filter => 'Filter zurücksetzen';
 
   @override
   String get results => 'Ergebnisse';
