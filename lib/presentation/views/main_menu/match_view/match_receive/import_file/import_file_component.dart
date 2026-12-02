@@ -30,22 +30,14 @@ class _ImportFileCardState extends State<ImportFileCard> {
   ImportResult? lastResult;
   String? fileName;
 
-  late Color dottedBorderColor;
+  Color? _dottedBorderColor;
 
   late ({ImportResult result, Match? match, String filePath}) data;
 
   @override
   void initState() {
     super.initState();
-    if (widget.initialFilePath != null) {
-      loadInitialFile();
-    }
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      setState(() {
-        dottedBorderColor = context.talleeColors.boxBorderColor;
-      });
-    });
+    if (widget.initialFilePath != null) loadInitialFile();
   }
 
   @override
@@ -67,7 +59,8 @@ class _ImportFileCardState extends State<ImportFileCard> {
                 radius: const Radius.circular(12),
                 dashPattern: [10, 5],
                 strokeWidth: 3,
-                color: dottedBorderColor,
+                color:
+                    _dottedBorderColor ?? context.talleeColors.boxBorderColor,
               ),
               child: Container(
                 width: MediaQuery.widthOf(context) * 0.9,
