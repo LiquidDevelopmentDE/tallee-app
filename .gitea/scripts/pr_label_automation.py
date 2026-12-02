@@ -39,7 +39,7 @@ ABANDONED: str = "Workflow/Abandoned"
 
 # Fallback if the branch protection rules cannot be read (the endpoint needs repo admin
 # rights): required approvals per target branch.
-DEFAULT_REQUIRED_APPROVALS: Dict[str, int] = {"main": 2}
+DEFAULT_REQUIRED_APPROVALS: Dict[str, int] = {"main": 2, "development": 1}
 
 LABEL_COLOR: str = "#0E8A16"
 WIP_PREFIX: re.Pattern = re.compile(r"^WIP:\s*", re.IGNORECASE)
