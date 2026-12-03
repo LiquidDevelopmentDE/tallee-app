@@ -531,6 +531,18 @@ abstract class AppLocalizations {
   /// **'If you delete this game, {count, plural, =1{1 match} other{{count} matches}} using this game will also be deleted.'**
   String delete_game_with_matches_warning(int count);
 
+  /// No description provided for @sorting_sheet_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Change how the list is sorted.'**
+  String get sorting_sheet_description;
+
+  /// No description provided for @sorting.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorting'**
+  String get sorting;
+
   /// No description provided for @delete_group.
   ///
   /// In en, this message translates to:

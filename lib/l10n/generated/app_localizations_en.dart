@@ -246,6 +246,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sorting_sheet_description => 'Change how the list is sorted.';
+
+  @override
+  String get sorting => 'Sorting';
+
+  @override
   String get delete_group => 'Delete Group';
 
   @override

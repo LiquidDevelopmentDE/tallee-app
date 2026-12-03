@@ -86,6 +86,8 @@
       }
     }
   },
+  "sorting_sheet_description": "Change how the list is sorted.",
+  "sorting": "Sorting",
   "delete_group": "Delete Group",
   "delete_group_warning_details": "This action cannot be undone. The group will be removed from all games, but members will remain assigned to the game.",
   "delete_match": "Delete Match",

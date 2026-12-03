@@ -86,6 +86,8 @@
       }
     }
   },
+  "sorting_sheet_description": "Ändere die Sortierung der Liste.",
+  "sorting": "Sortierung",
   "delete_group": "Gruppe löschen",
   "delete_group_warning_details": "Dies kann nicht rückgängig gemacht werden. Die Gruppe wird aus allen Spielen entfernt, die Mitglieder:innen bleiben jedoch weiterhin dem Spiel zugeordnet.",
   "delete_match": "Spiel löschen",
