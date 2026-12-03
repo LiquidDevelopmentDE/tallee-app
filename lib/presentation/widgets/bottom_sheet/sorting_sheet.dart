@@ -12,14 +12,17 @@ class SortingSheet extends StatefulWidget {
     super.key,
     required this.title,
     required this.description,
-    this.intialValue = SortValue.date,
-    this.initialDrection = SortDirection.descending,
+    required this.initialValue,
+    required this.initialDirection,
+    this.onSortingUpdated,
   });
 
   final String title;
   final String description;
-  final SortValue intialValue;
-  final SortDirection initialDrection;
+  final SortValue initialValue;
+  final SortDirection initialDirection;
+  final Function({required SortValue value, required SortDirection direction})?
+  onSortingUpdated;
 
   @override
   State<SortingSheet> createState() => _SortingSheetState();
@@ -34,8 +37,8 @@ class _SortingSheetState extends State<SortingSheet> {
 
   @override
   void initState() {
-    selectedSortValue = widget.intialValue;
-    selectedSortDirection = widget.initialDrection;
+    selectedSortValue = widget.initialValue;
+    selectedSortDirection = widget.initialDirection;
     super.initState();
   }
 
@@ -197,7 +200,10 @@ class _SortingSheetState extends State<SortingSheet> {
     if (value == selectedSortValue) return;
 
     setState(() => selectedSortValue = value!);
-    // widget.onValueUpdated?.call(value);
+    widget.onSortingUpdated?.call(
+      value: selectedSortValue,
+      direction: selectedSortDirection,
+    );
 
     await Future.delayed(MINIMUM_SKELETON_DURATION).then((_) {
       if (!mounted) return;
@@ -210,7 +216,10 @@ class _SortingSheetState extends State<SortingSheet> {
     if (value == selectedSortDirection) return;
 
     setState(() => selectedSortDirection = value!);
-    // widget.onValueUpdated?.call(value);
+    widget.onSortingUpdated?.call(
+      value: selectedSortValue,
+      direction: selectedSortDirection,
+    );
 
     await Future.delayed(MINIMUM_SKELETON_DURATION).then((_) {
       if (!mounted) return;

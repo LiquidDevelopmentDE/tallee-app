@@ -30,6 +30,7 @@ import 'package:tallee/state/data_refresh_provider.dart';
 import 'package:tallee/state/rate_dialog_provider.dart';
 import 'package:tallee/state/search_provider.dart';
 import 'package:tallee/state/showcase_provider.dart';
+import 'package:tallee/state/sort_provider.dart';
 import 'package:tallee/state/theme_provider.dart';
 
 void main() async {
@@ -117,6 +118,7 @@ void main() async {
               dispose: (context, db) => db.close(),
             ),
             ChangeNotifierProvider(create: (context) => SearchProvider()),
+            ChangeNotifierProvider(create: (context) => SortProvider()),
             ChangeNotifierProvider(create: (context) => DataRefreshProvider()),
             ChangeNotifierProvider(create: (context) => ShowcaseProvider()),
             ChangeNotifierProvider(create: (context) => RateDialogProvider()),

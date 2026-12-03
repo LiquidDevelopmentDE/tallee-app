@@ -33,6 +33,7 @@ import 'package:tallee/presentation/widgets/navbar_item.dart';
 import 'package:tallee/state/data_refresh_provider.dart';
 import 'package:tallee/state/search_provider.dart';
 import 'package:tallee/state/showcase_provider.dart';
+import 'package:tallee/state/sort_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class CustomNavigationBar extends StatefulWidget {
@@ -310,10 +311,18 @@ class _CustomNavigationBarState extends State<CustomNavigationBar>
   }
 
   void openSortSheet() {
+    final view = tabViews[currentIndex];
+    final sorting = context.read<SortProvider>().getSorting(view);
+
     CustomBottomSheet.show(
-      builder: (BuildContext ctx) => const SortingSheet(
+      builder: (BuildContext ctx) => SortingSheet(
         title: 'Sorting',
         description: 'Change the sorting settings.',
+        initialValue: sorting.value,
+        initialDirection: sorting.direction,
+        onSortingUpdated: ({required direction, required value}) => context
+            .read<SortProvider>()
+            .setSorting(view, value: value, direction: direction),
       ),
       context: context,
     );

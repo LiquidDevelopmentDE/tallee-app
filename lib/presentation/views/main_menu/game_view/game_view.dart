@@ -24,6 +24,7 @@ import 'package:tallee/presentation/widgets/text_input/custom_search_bar.dart';
 import 'package:tallee/presentation/widgets/tiles/object_tiles/game_tile.dart';
 import 'package:tallee/state/search_provider.dart';
 import 'package:tallee/state/showcase_provider.dart';
+import 'package:tallee/state/sort_provider.dart';
 
 class GameView extends StatefulWidget {
   const GameView({super.key});
@@ -35,6 +36,7 @@ class GameView extends StatefulWidget {
 class _GameViewState extends State<GameView> with RouteAware {
   late final AppDatabase db;
   late final SearchProvider searchProvider;
+  late final SortProvider sortProvider;
 
   final GlobalKey gameViewCreateButtonKey = GlobalKey();
   final String gameViewCreateButtonIdentifier = 'game_view_create_game_button';
@@ -69,10 +71,12 @@ class _GameViewState extends State<GameView> with RouteAware {
     super.initState();
     db = context.read<AppDatabase>();
     searchProvider = context.read<SearchProvider>();
+    sortProvider = context.read<SortProvider>();
+    showcaseProvider = context.read<ShowcaseProvider>();
+
     wasSearching = searchProvider.isSearching(GameView);
     searchProvider.addListener(handleSearchToggle);
-
-    showcaseProvider = context.read<ShowcaseProvider>();
+    sortProvider.addListener(applySorting);
 
     loadGames();
 
@@ -309,6 +313,22 @@ class _GameViewState extends State<GameView> with RouteAware {
     });
   }
 
+  void applySorting() {
+    final sorting = sortProvider.getSorting(GameView);
+    setState(() {
+      allGames = allGames.sortedBy(
+        value: sorting.value,
+        direction: sorting.direction,
+        name: (g) => g.name,
+        createdAt: (g) => g.createdAt,
+      );
+      searchBarController.text.isNotEmpty
+          ? applySearch(searchBarController.text)
+          : displayedGames = [...allGames];
+    });
+  }
+
+  /// Handles the toggle of the search bar.
   void handleSearchToggle() {
     if (!mounted) return;
 
@@ -338,7 +358,6 @@ class _GameViewState extends State<GameView> with RouteAware {
   /// Loads the games from the database and sorts them by creation date.
   void loadGames() {
     if (!mounted) return;
-
     setState(() => isLoading = true);
 
     Future.wait([
@@ -350,16 +369,10 @@ class _GameViewState extends State<GameView> with RouteAware {
 
       final loadedGames = results[0] as List<Game>;
       gameCounts = results[1] as List<(Game, int)>;
+      allGames = List.from(loadedGames);
 
-      setState(() {
-        allGames = [...loadedGames]
-          ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
-
-        searchBarController.text.isEmpty
-            ? displayedGames = [...allGames]
-            : applySearch(searchBarController.text);
-        isLoading = false;
-      });
+      applySorting();
+      setState(() => isLoading = false);
     });
   }
 

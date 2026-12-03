@@ -20,6 +20,7 @@ import 'package:tallee/presentation/widgets/empty_message.dart';
 import 'package:tallee/presentation/widgets/text_input/custom_search_bar.dart';
 import 'package:tallee/presentation/widgets/tiles/object_tiles/group_tile.dart';
 import 'package:tallee/state/search_provider.dart';
+import 'package:tallee/state/sort_provider.dart';
 
 class GroupView extends StatefulWidget {
   /// A view that displays a list of groups
@@ -32,6 +33,7 @@ class GroupView extends StatefulWidget {
 class _GroupViewState extends State<GroupView> {
   late final AppDatabase db;
   late final SearchProvider searchProvider;
+  late final SortProvider sortProvider;
 
   /// Loaded groups from the database
   late List<Group> loadedGroups;
@@ -60,8 +62,12 @@ class _GroupViewState extends State<GroupView> {
     super.initState();
     db = context.read<AppDatabase>();
     searchProvider = context.read<SearchProvider>();
+    sortProvider = context.read<SortProvider>();
+
     wasSearching = searchProvider.isSearching(GroupView);
     searchProvider.addListener(handleSearchToggle);
+    sortProvider.addListener(applySorting);
+
     loadGroups();
   }
 
@@ -274,6 +280,21 @@ class _GroupViewState extends State<GroupView> {
     });
   }
 
+  void applySorting() {
+    final sorting = sortProvider.getSorting(GroupView);
+    setState(() {
+      allGroups = allGroups.sortedBy(
+        value: sorting.value,
+        direction: sorting.direction,
+        name: (g) => g.name,
+        createdAt: (g) => g.createdAt,
+      );
+      searchBarController.text.isNotEmpty
+          ? applySearch(searchBarController.text)
+          : displayedGroups = List.from(allGroups);
+    });
+  }
+
   void handleSearchToggle() {
     if (!mounted) return;
 
@@ -301,7 +322,7 @@ class _GroupViewState extends State<GroupView> {
   }
 
   void loadGroups() {
-    //if (!mounted) return;
+    if (!mounted) return;
     setState(() => isLoading = true);
 
     Future.wait([
@@ -311,16 +332,10 @@ class _GroupViewState extends State<GroupView> {
       if (!mounted) return;
 
       loadedGroups = results[0] as List<Group>;
-      setState(() {
-        allGroups = loadedGroups
-          ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      allGroups = List.from(loadedGroups);
 
-        searchBarController.text.isNotEmpty
-            ? applySearch(searchBarController.text)
-            : displayedGroups = [...allGroups];
-
-        isLoading = false;
-      });
+      applySorting();
+      setState(() => isLoading = false);
     });
   }
 }

@@ -43,3 +43,24 @@ extension SortDirectionExtension on SortDirection {
     }
   }
 }
+
+extension SortListExtension<T> on List<T> {
+  List<T> sortedBy({
+    required SortValue value,
+    required SortDirection direction,
+    required String Function(T) name,
+    required DateTime Function(T) createdAt,
+  }) {
+    final sorted = [...this]
+      ..sort((a, b) {
+        final result = switch (value) {
+          SortValue.name => name(
+            a,
+          ).toLowerCase().compareTo(name(b).toLowerCase()),
+          SortValue.date => createdAt(a).compareTo(createdAt(b)),
+        };
+        return direction == SortDirection.ascending ? result : -result;
+      });
+    return sorted;
+  }
+}

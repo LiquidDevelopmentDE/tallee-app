@@ -2,6 +2,8 @@ import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tallee/data/models/models.dart';
+import 'package:tallee/presentation/views/main_menu/game_view/game_view.dart';
+import 'package:tallee/presentation/views/main_menu/group_view/group_view.dart';
 
 class SharedPreferencesService {
   static SharedPreferences? _prefs;
@@ -42,6 +44,10 @@ class SharedPreferencesService {
     _instance.remove(showFavouritesKey);
     _instance.remove(sharingConsentKey);
     _instance.remove(matchFilterKey);
+    _instance.remove(_valueKey(GameView));
+    _instance.remove(_directionKey(GameView));
+    _instance.remove(_valueKey(GroupView));
+    _instance.remove(_directionKey(GroupView));
   }
 
   static void resetStatisticFilter({required bool includeFavourites}) {
@@ -201,4 +207,60 @@ class SharedPreferencesService {
 
   static void resetSeenShowcase() =>
       _instance.setStringList(showcaseSeenKey, []);
+
+  // ==================== View Sortinge ==================
+
+  static String _valueKey(Type view) {
+    String viewString;
+
+    switch (view) {
+      case GameView:
+        viewString = 'game';
+      case GroupView:
+        viewString = 'group';
+      default:
+        viewString = view.toString();
+    }
+
+    return '${viewString}sorting_value_';
+  }
+
+  static String _directionKey(Type view) {
+    String viewString;
+
+    switch (view) {
+      case GameView:
+        viewString = 'game';
+      case GroupView:
+        viewString = 'group';
+      default:
+        viewString = view.toString();
+    }
+
+    return '${viewString}_sorting_value_';
+  }
+
+  static ({SortValue value, SortDirection direction}) getSorting(Type view) => (
+    value: SortValue.values.firstWhere(
+      (v) => v.name == _instance.getString(_valueKey(view)),
+      orElse: () => SortValue.date,
+    ),
+    direction: SortDirection.values.firstWhere(
+      (d) => d.name == _instance.getString(_directionKey(view)),
+      orElse: () => SortDirection.descending,
+    ),
+  );
+
+  static void setSorting(
+    Type view, {
+    SortValue? value,
+    SortDirection? direction,
+  }) {
+    if (value != null) {
+      _instance.setString(_valueKey(view), value.name);
+    }
+    if (direction != null) {
+      _instance.setString(_directionKey(view), direction.name);
+    }
+  }
 }
