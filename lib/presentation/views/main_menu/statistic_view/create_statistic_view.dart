@@ -11,10 +11,10 @@ import 'package:tallee/presentation/utils/navigation/adaptive_page_route.dart';
 import 'package:tallee/presentation/utils/navigation/route_names.dart';
 import 'package:tallee/presentation/views/main_menu/match_view/create_match/choose_game_view.dart';
 import 'package:tallee/presentation/views/main_menu/match_view/create_match/choose_group_view.dart';
+import 'package:tallee/presentation/widgets/bottom_sheet/custom_bottom_sheet.dart';
 import 'package:tallee/presentation/widgets/buttons/buttons.dart';
 import 'package:tallee/presentation/widgets/colored_circle.dart';
 import 'package:tallee/presentation/widgets/date_picker/custom_date_picker.dart';
-import 'package:tallee/presentation/widgets/dialog/selection_sheet.dart';
 import 'package:tallee/presentation/widgets/tiles/choose_tile.dart';
 import 'package:tallee/presentation/widgets/tiles/info_tile/statistics_tile.dart';
 
@@ -252,7 +252,7 @@ class _CreateStatisticViewState extends State<CreateStatisticView> {
 
   /// Shows a bottom sheet to choose a color
   void showTypeSheet(AppLocalizations loc) {
-    SelectionSheet.show(
+    CustomBottomSheet.show(
       context: context,
       builder: (BuildContext ctx) => SelectionSheet<StatisticType>(
         title: loc.type,
@@ -273,7 +273,7 @@ class _CreateStatisticViewState extends State<CreateStatisticView> {
 
   /// Shows a bottom sheet to choose a color
   void showScopeSheet(AppLocalizations loc) {
-    SelectionSheet.show(
+    CustomBottomSheet.show(
       context: context,
       builder: (BuildContext ctx) => SelectionSheet<StatisticScope>.multiple(
         title: loc.scope,
@@ -294,7 +294,7 @@ class _CreateStatisticViewState extends State<CreateStatisticView> {
 
   /// Shows a bottom sheet to choose a color
   void showTimeframeSheet(AppLocalizations loc) {
-    SelectionSheet.show(
+    CustomBottomSheet.show(
       context: context,
       builder: (BuildContext ctx) => SelectionSheet<Timeframe>(
         title: loc.timeframe,
@@ -371,7 +371,7 @@ class _CreateStatisticViewState extends State<CreateStatisticView> {
   );
 
   void showColorSheet(AppLocalizations loc) {
-    SelectionSheet.show(
+    CustomBottomSheet.show(
       context: context,
       builder: (BuildContext context) => SelectionSheet<AppColor?>(
         title: loc.color,

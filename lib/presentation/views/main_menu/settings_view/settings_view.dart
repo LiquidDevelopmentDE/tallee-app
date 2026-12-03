@@ -16,9 +16,9 @@ import 'package:tallee/presentation/utils/navigation/route_names.dart';
 import 'package:tallee/presentation/views/main_menu/settings_view/data_management_view.dart';
 import 'package:tallee/presentation/views/main_menu/settings_view/feedback_form_view.dart';
 import 'package:tallee/presentation/views/main_menu/settings_view/licenses/licenses_view.dart';
+import 'package:tallee/presentation/widgets/bottom_sheet/custom_bottom_sheet.dart';
 import 'package:tallee/presentation/widgets/buttons/buttons.dart';
 import 'package:tallee/presentation/widgets/custom_adaptive_switch.dart';
-import 'package:tallee/presentation/widgets/dialog/selection_sheet.dart';
 import 'package:tallee/presentation/widgets/tiles/settings_list_tile.dart';
 import 'package:tallee/services/package_info_service.dart';
 import 'package:tallee/services/shared_preferences_service.dart';
@@ -330,7 +330,7 @@ class _SettingsViewState extends State<SettingsView> {
 
   /// Shows a sheet for selecting the theme mode
   void showThemeModeSheet(AppLocalizations loc) {
-    SelectionSheet.show(
+    CustomBottomSheet.show(
       context: context,
       builder: (BuildContext context) => SelectionSheet<ThemeMode>(
         title: loc.theme,
