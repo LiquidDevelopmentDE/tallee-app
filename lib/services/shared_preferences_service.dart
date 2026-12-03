@@ -2,6 +2,8 @@ import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tallee/data/models/models.dart';
+
+// TODO: remove
 import 'package:tallee/presentation/views/main_menu/game_view/game_view.dart';
 import 'package:tallee/presentation/views/main_menu/group_view/group_view.dart';
 
@@ -210,35 +212,10 @@ class SharedPreferencesService {
 
   // ==================== View Sortinge ==================
 
-  static String _valueKey(Type view) {
-    String viewString;
+  static String _valueKey(Type view) => '${view.toString()}_sorting_value_';
 
-    switch (view) {
-      case GameView:
-        viewString = 'game';
-      case GroupView:
-        viewString = 'group';
-      default:
-        viewString = view.toString();
-    }
-
-    return '${viewString}_sorting_value_';
-  }
-
-  static String _directionKey(Type view) {
-    String viewString;
-
-    switch (view) {
-      case GameView:
-        viewString = 'game';
-      case GroupView:
-        viewString = 'group';
-      default:
-        viewString = view.toString();
-    }
-
-    return '${viewString}_sorting_direction';
-  }
+  static String _directionKey(Type view) =>
+      '${view.toString()}_sorting_direction';
 
   static ({SortValue value, SortDirection direction}) getSorting(Type view) => (
     value: SortValue.values.firstWhere(
