@@ -57,6 +57,7 @@ class _SortingSheetState extends State<SortingSheet> {
             onChanged: handleValueSelection,
             child: ListView.separated(
               shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
               separatorBuilder: (_, _) => const SizedBox(height: 12),
               itemCount: SortValue.values.length,
               itemBuilder: (BuildContext context, int index) {
@@ -125,6 +126,7 @@ class _SortingSheetState extends State<SortingSheet> {
             onChanged: handleDirectionSelection,
             child: ListView.separated(
               shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
               separatorBuilder: (_, _) => const SizedBox(height: 12),
               itemCount: SortDirection.values.length,
               itemBuilder: (BuildContext context, int index) {
