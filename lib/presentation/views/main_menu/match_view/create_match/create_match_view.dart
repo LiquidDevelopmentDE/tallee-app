@@ -539,19 +539,12 @@ class _CreateMatchViewState extends State<CreateMatchView> {
       newEndedAt = newCreatedAt;
     }
 
-    final updatedMatch = Match(
-      id: originalMatch.id,
+    final updatedMatch = originalMatch.copyWith(
       name: matchNameController.text.isEmpty
           ? (hintText ?? '')
           : matchNameController.text.trim(),
-      group: originalMatch.group,
-      players: originalMatch.players,
-      game: originalMatch.game,
       createdAt: newCreatedAt,
       endedAt: newEndedAt,
-      notes: originalMatch.notes,
-      isTeamMatch: originalMatch.isTeamMatch,
-      teams: originalMatch.teams,
     );
 
     if (originalMatch.name != updatedMatch.name) {
