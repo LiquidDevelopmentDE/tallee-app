@@ -91,6 +91,7 @@ class _GameViewState extends State<GameView> with RouteAware {
   @override
   void dispose() {
     searchProvider.removeListener(handleSearchToggle);
+    sortProvider.removeListener(applySorting);
     searchBarController.dispose();
     super.dispose();
   }
