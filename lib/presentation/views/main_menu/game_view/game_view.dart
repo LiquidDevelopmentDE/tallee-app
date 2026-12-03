@@ -281,6 +281,7 @@ class _GameViewState extends State<GameView> with RouteAware {
   }
 
   void applySearch(String query) {
+    if (!mounted) return;
     setState(() {
       if (query.isEmpty) {
         displayedGames = [...allGames];
@@ -315,6 +316,7 @@ class _GameViewState extends State<GameView> with RouteAware {
   }
 
   void applySorting() {
+    if (!mounted) return;
     final sorting = sortProvider.getSorting(GameView);
     setState(() {
       allGames = allGames.sortedBy(

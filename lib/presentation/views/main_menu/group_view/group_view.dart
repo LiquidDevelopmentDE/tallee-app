@@ -252,6 +252,7 @@ class _GroupViewState extends State<GroupView> {
 
   /// Filters the groups based on the search [query].
   void applySearch(String query) {
+    if (!mounted) return;
     setState(() {
       if (query.isEmpty) {
         displayedGroups = [...allGroups];
@@ -282,6 +283,7 @@ class _GroupViewState extends State<GroupView> {
   }
 
   void applySorting() {
+    if (!mounted) return;
     final sorting = sortProvider.getSorting(GroupView);
     setState(() {
       allGroups = allGroups.sortedBy(
