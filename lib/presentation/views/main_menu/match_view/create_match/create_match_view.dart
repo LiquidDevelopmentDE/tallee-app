@@ -526,7 +526,6 @@ class _CreateMatchViewState extends State<CreateMatchView> {
   /// If not, it shows a snackbar.
   void handleSaveNavigation(bool success, Match newMatch) {
     if (success) {
-      Haptics.successNotification();
       if (isEditMode) {
         widget.onMatchUpdated?.call(newMatch);
         if (mounted) Navigator.of(context).pop();
