@@ -222,7 +222,7 @@ class SharedPreferencesService {
         viewString = view.toString();
     }
 
-    return '${viewString}sorting_value_';
+    return '${viewString}_sorting_value_';
   }
 
   static String _directionKey(Type view) {
@@ -237,7 +237,7 @@ class SharedPreferencesService {
         viewString = view.toString();
     }
 
-    return '${viewString}_sorting_value_';
+    return '${viewString}_sorting_direction';
   }
 
   static ({SortValue value, SortDirection direction}) getSorting(Type view) => (
