@@ -57,9 +57,6 @@ class _CreateMatchViewState extends State<CreateMatchView> {
   /// Controller for the match name input field
   final TextEditingController matchNameController = TextEditingController();
 
-  /// Hint text for the match name input field
-  String? hintText;
-
   List<Group> groups = [];
   List<Player> players = [];
   List<Game> games = [];
@@ -116,6 +113,12 @@ class _CreateMatchViewState extends State<CreateMatchView> {
     return unitsCount > 1;
   }
 
+  String get hintText {
+    final loc = AppLocalizations.of(context);
+    if (selectedGame != null) return selectedGame!.name;
+    return loc.match_name;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -160,13 +163,6 @@ class _CreateMatchViewState extends State<CreateMatchView> {
   }
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final loc = AppLocalizations.of(context);
-    hintText ??= loc.match_name;
-  }
-
-  @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
     final buttonText = isEditMode ? loc.save_changes : loc.create_match;
@@ -198,7 +194,7 @@ class _CreateMatchViewState extends State<CreateMatchView> {
                   description: loc.showcase_create_match_name,
                   child: TextInputField(
                     controller: matchNameController,
-                    hintText: hintText ?? '',
+                    hintText: hintText,
                     maxLength: MAX_MATCH_NAME_LENGTH,
                   ),
                 ),
@@ -354,20 +350,16 @@ class _CreateMatchViewState extends State<CreateMatchView> {
   }
 
   Future<void> onChoosingGame() async {
-    selectedGame = await Navigator.of(context).push(
+    final selectedGame = await Navigator.of(context).push(
       adaptivePageRoute(
         settings: const RouteSettings(name: RouteNames.chooseGameView),
-        builder: (context) =>
-            ChooseGameView(games: games, initialSelectedGames: [?selectedGame]),
+        builder: (context) => ChooseGameView(
+          games: games,
+          initialSelectedGames: [?this.selectedGame],
+        ),
       ),
     );
-    setState(() {
-      if (selectedGame != null) {
-        hintText = selectedGame!.name;
-      } else {
-        hintText = AppLocalizations.of(context).match_name;
-      }
-    });
+    setState(() => this.selectedGame = selectedGame);
   }
 
   Future<void> onChoosingGroup() async {
@@ -543,7 +535,7 @@ class _CreateMatchViewState extends State<CreateMatchView> {
 
     final updatedMatch = originalMatch.copyWith(
       name: matchNameController.text.isEmpty
-          ? (hintText ?? '')
+          ? hintText
           : matchNameController.text.trim(),
       createdAt: newCreatedAt,
       endedAt: newEndedAt,
@@ -579,7 +571,7 @@ class _CreateMatchViewState extends State<CreateMatchView> {
     final hasPairs = selectedUnits.any((u) => u.isPair);
     final effectivePairs = hasPairs ? selectedUnits : null;
     final effectiveTitle = matchNameController.text.isEmpty
-        ? (hintText ?? '')
+        ? hintText
         : matchNameController.text.trim();
 
     Match match = Match(
