@@ -276,6 +276,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sort_direction => 'Sort Direction';
+
+  @override
+  String get sort_value => 'Sort Value';
+
+  @override
   String get delete_statistic => 'Delete statistic';
 
   @override

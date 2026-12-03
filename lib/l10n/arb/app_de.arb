@@ -102,6 +102,8 @@
       }
     }
   },
+  "sort_direction": "Sortierreihenfolge",
+  "sort_value": "Sortierwert",
   "delete_statistic": "Statistik löschen",
   "deleted": "Gelöscht",
   "descending": "Absteigend",

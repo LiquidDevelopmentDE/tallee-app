@@ -102,6 +102,8 @@
       }
     }
   },
+  "sort_direction": "Sort Direction",
+  "sort_value": "Sort Value",
   "delete_statistic": "Delete statistic",
   "deleted": "Deleted",
   "descending": "Descending",

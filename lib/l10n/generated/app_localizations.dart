@@ -567,6 +567,18 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{The group \"{groups}\" will also be deleted, because otherwise only one member would remain.} other{The following groups will also be deleted because otherwise only one member would remain in each: {groups}}}'**
   String delete_player_warning_groups_deleted(int count, String groups);
 
+  /// No description provided for @sort_direction.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort Direction'**
+  String get sort_direction;
+
+  /// No description provided for @sort_value.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort Value'**
+  String get sort_value;
+
   /// No description provided for @delete_statistic.
   ///
   /// In en, this message translates to:
