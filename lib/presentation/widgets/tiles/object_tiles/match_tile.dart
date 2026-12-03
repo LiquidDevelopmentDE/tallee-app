@@ -208,7 +208,7 @@ class _MatchTileState extends State<MatchTile> {
   }
 
   /// Formats the createdAt [DateTime] of the [Match] into a human-readable
-  /// string based on itsdifference from the current date.
+  /// string based on its difference from the current date.
   String getFormattedDate() {
     final loc = AppLocalizations.of(context);
     final date = widget.match.createdAt;
