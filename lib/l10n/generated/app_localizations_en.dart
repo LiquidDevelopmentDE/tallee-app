@@ -416,7 +416,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finished_matches => 'Finished Matches';
 
   @override
-  String get format_exception => 'Format Exception (see console)';
+  String get format_exception => 'Format Exception';
 
   @override
   String get game => 'Game';
@@ -882,6 +882,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get required => 'required';
+
+  @override
+  String get reset_filter => 'Reset Filter';
 
   @override
   String get results => 'Results';

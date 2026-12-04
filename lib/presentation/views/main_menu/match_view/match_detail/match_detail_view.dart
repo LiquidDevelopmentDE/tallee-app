@@ -230,7 +230,7 @@ class _MatchDetailViewState extends State<MatchDetailView> {
         fullscreenDialog: true,
         builder: (context) => CreateMatchView(
           matchToPrefill: match,
-          editMode: true,
+          isEditMode: true,
           onMatchUpdated: onMatchUpdated,
         ),
       ),
