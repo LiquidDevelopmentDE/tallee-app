@@ -1,8 +1,8 @@
 import 'dart:math';
 
-import 'package:fuzzywuzzy/fuzzywuzzy.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:rapidfuzz/rapidfuzz.dart';
 import 'package:tallee/core/constants/constants.dart';
 import 'package:tallee/core/extensions/extensions.dart';
 import 'package:tallee/data/db/database.dart';
@@ -225,10 +225,10 @@ class _ChooseGameViewState extends State<ChooseGameView> {
     }
 
     setState(() {
-      final List<({Game game, int score})> scoredGames = [];
+      final List<({Game game, double score})> scoredGames = [];
 
       for (final game in games) {
-        int maxScore = 0;
+        double maxScore = 0;
 
         // Check name
         maxScore = max(maxScore, weightedRatio(game.name, query));

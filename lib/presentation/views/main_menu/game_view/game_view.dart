@@ -1,8 +1,8 @@
 import 'dart:math';
 
-import 'package:fuzzywuzzy/fuzzywuzzy.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:rapidfuzz/rapidfuzz.dart';
 import 'package:showcaseview/showcaseview.dart';
 import 'package:tallee/core/common.dart';
 import 'package:tallee/core/constants/constants.dart';
@@ -280,10 +280,10 @@ class _GameViewState extends State<GameView> with RouteAware {
       if (query.isEmpty) {
         displayedGames = [...allGames];
       } else {
-        final List<({Game game, int score})> scoredGames = [];
+        final List<({Game game, double score})> scoredGames = [];
 
         for (final game in allGames) {
-          int maxScore = 0;
+          double maxScore = 0;
 
           // Check game name
           maxScore = max(maxScore, weightedRatio(game.name, query));

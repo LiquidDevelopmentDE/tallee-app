@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:fuzzywuzzy/fuzzywuzzy.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:rapidfuzz/rapidfuzz.dart';
 import 'package:rate_my_app/rate_my_app.dart';
 import 'package:showcaseview/showcaseview.dart';
 import 'package:tallee/core/common.dart';
@@ -438,10 +438,10 @@ class _MatchViewState extends State<MatchView> {
       if (query.isEmpty) {
         displayedMatches = [...filteredMatches];
       } else {
-        final List<({Match match, int score})> scoredMatches = [];
+        final List<({Match match, double score})> scoredMatches = [];
 
         for (final match in filteredMatches) {
-          int maxScore = 0;
+          double maxScore = 0;
 
           // Check match name
           maxScore = max(maxScore, weightedRatio(match.name, query));

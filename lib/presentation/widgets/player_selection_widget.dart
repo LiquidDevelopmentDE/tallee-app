@@ -1,6 +1,6 @@
-import 'package:fuzzywuzzy/fuzzywuzzy.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:rapidfuzz/rapidfuzz.dart';
 import 'package:tallee/core/constants/constants.dart';
 import 'package:tallee/core/extensions/extensions.dart';
 import 'package:tallee/core/haptics.dart';
@@ -267,7 +267,7 @@ class _PlayerSelectionWidgetState extends State<PlayerSelectionWidget> {
         if (value.isEmpty) {
           updateSuggestedPlayers();
         } else {
-          final List<({Player player, int score})> scoredPlayers = [];
+          final List<({Player player, double score})> scoredPlayers = [];
 
           for (final player in allPlayers) {
             final bool isNotSelected =

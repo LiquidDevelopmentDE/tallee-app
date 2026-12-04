@@ -1,8 +1,8 @@
 import 'dart:math';
 
-import 'package:fuzzywuzzy/fuzzywuzzy.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:rapidfuzz/rapidfuzz.dart';
 import 'package:tallee/core/constants/constants.dart';
 import 'package:tallee/core/extensions/extensions.dart';
 import 'package:tallee/core/theme/app_spacing.dart';
@@ -249,10 +249,10 @@ class _GroupViewState extends State<GroupView> {
       if (query.isEmpty) {
         displayedGroups = [...allGroups];
       } else {
-        final List<({Group group, int score})> scoredGroups = [];
+        final List<({Group group, double score})> scoredGroups = [];
 
         for (final group in allGroups) {
-          int maxScore = 0;
+          double maxScore = 0;
 
           // Check group name
           maxScore = max(maxScore, weightedRatio(group.name, query));
