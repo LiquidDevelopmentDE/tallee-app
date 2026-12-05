@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tallee/core/extensions/extensions.dart';
 import 'package:tallee/core/theme/app_colors.dart';
@@ -72,7 +71,6 @@ class _DatePickerActionButtonState extends State<DatePickerActionButton> {
       onTapUp: (_) => setState(() => isPressed = false),
       onTapCancel: () => setState(() => isPressed = false),
       onTap: () {
-        HapticFeedback.selectionClick();
         widget.onPressed?.call();
       },
       child: AnimatedScale(
