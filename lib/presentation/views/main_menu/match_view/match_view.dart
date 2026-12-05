@@ -3,13 +3,13 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:rapidfuzz/rapidfuzz.dart';
 import 'package:rate_my_app/rate_my_app.dart';
 import 'package:showcaseview/showcaseview.dart';
 import 'package:tallee/core/common.dart';
 import 'package:tallee/core/constants/configs.dart';
 import 'package:tallee/core/constants/constants.dart';
 import 'package:tallee/core/extensions/extensions.dart';
+import 'package:tallee/core/fuzzy_score.dart';
 import 'package:tallee/core/theme/app_colors.dart';
 import 'package:tallee/core/theme/app_spacing.dart';
 import 'package:tallee/data/db/database.dart';
@@ -444,28 +444,28 @@ class _MatchViewState extends State<MatchView> {
           double maxScore = 0;
 
           // Check match name
-          maxScore = max(maxScore, weightedRatio(match.name, query));
+          maxScore = max(maxScore, fuzzyScore(match.name, query));
 
           // Check game name
-          maxScore = max(maxScore, weightedRatio(match.game.name, query));
+          maxScore = max(maxScore, fuzzyScore(match.game.name, query));
 
           // Check group name
           if (match.group != null) {
-            maxScore = max(maxScore, weightedRatio(match.group!.name, query));
+            maxScore = max(maxScore, fuzzyScore(match.group!.name, query));
           }
 
           // Check player names
           for (final player in match.players) {
             maxScore = max(
               maxScore,
-              weightedRatio('${player.name} #${player.nameCount}', query),
+              fuzzyScore('${player.name} #${player.nameCount}', query),
             );
           }
 
           // Check team names
           if (match.teams != null) {
             for (final team in match.teams!) {
-              maxScore = max(maxScore, weightedRatio(team.name, query));
+              maxScore = max(maxScore, fuzzyScore(team.name, query));
             }
           }
 
