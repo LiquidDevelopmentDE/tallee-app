@@ -44,6 +44,12 @@ Examples:
 - `fix(statistics): correct win rate calculation for teams`
 - `refactor(statistics)!: change structure of player stats`
 
+A `commit-msg` hook checks this format locally. Enable it once per clone:
+
+```
+git config core.hooksPath .githooks
+```
+
 ## Repository structure
 
 `<insert folder structure and explanation here>`
