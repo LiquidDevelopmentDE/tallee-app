@@ -31,6 +31,9 @@ const Duration OPEN_WITH_NAVIGATION_DELAY = Duration(
   milliseconds: _MINIMUM_SKELETON_MS + 200,
 );
 
+/// Fade transition duration for page routes
+const Duration FADE_TRANSITION_DURATION = Duration(milliseconds: 200);
+
 /// Maximum length for player names
 const int MAX_PLAYER_NAME_LENGTH = 32;
 
