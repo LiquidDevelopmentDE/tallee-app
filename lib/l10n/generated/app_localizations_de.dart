@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
 
@@ -334,6 +332,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Fehler beim Erstellen der Gruppe, bitte erneut versuchen';
 
   @override
+  String get error_creating_match =>
+      'Fehler beim Erstellen des Spiels, bitte erneut versuchen';
+
+  @override
   String get error_deleting_data =>
       'Fehler beim Löschen der Daten, bitte erneut versuchen';
 
@@ -356,6 +358,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get error_editing_group =>
       'Fehler beim Bearbeiten der Gruppe, bitte erneut versuchen';
+
+  @override
+  String get error_editing_match =>
+      'Fehler beim Bearbeiten des Spiels, bitte erneut versuchen';
 
   @override
   String get error_editing_player =>
