@@ -217,7 +217,8 @@ class _TalleeState extends State<Tallee> {
         ),
         transitionDuration: FADE_TRANSITION_DURATION,
         pageBuilder: (context, animation, secondaryAnimation) => targetWidget,
-        transitionsBuilder: (context, animation, secondaryAnimation, child),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) =>
+            FadeTransition(opacity: animation, child: child),
       ),
     );
 
