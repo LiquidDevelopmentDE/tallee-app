@@ -1,8 +1,36 @@
 # Contributing
 
+## Contributing to Tallee
+
+Thank you for your interest in contributing! Because this project is licensed under a restrictive source-available
+license, all contributions (including pull requests, issues, and code snippets) are subject to the following legal
+terms:
+
+### 1. Permission for Forks & Pull Requests
+
+Notwithstanding the terms of the `LICENSE` file, you are expressly permitted to publicly fork and modify this repository
+on GitHub **solely for the purpose of submitting a Pull Request (Contribution) to this official repository**. Any other
+distribution, publication, or public hosting of your fork remains strictly prohibited.
+
+### 2. Contributor License Agreement (Grant of Rights)
+
+By submitting a Contribution to this repository, you agree to the following terms:
+
+1. **Original Authorship:** You represent that you are legally entitled to grant the rights below and that your
+   Contribution is your original work (or that you have the necessary permissions to submit it without infringing
+   third-party rights).
+2. **Grant of Rights to Project Maintainers:** You grant the repository owners (LIQUID
+   Development [Felix Kirchner, Mathis Kirchner, Yannick Weigert]) a perpetual, worldwide, non-exclusive, no-charge,
+   royalty-free, irrevocable, and sublicensable license to use, reproduce, modify, prepare derivative works of, publicly
+   display, distribute (including via the Google Play Store and Apple App Store), and commercially exploit your
+   Contribution.
+3. **Retention of Ownership:** Except for the license granted herein, you reserve all right, title, and interest in and
+   to your Contribution. Your Contribution, once merged, will be distributed under the terms of this project's
+   `LICENSE`.
+
 ## Code of Conduct
 
-`<insert link to code of conduct here>`
+`// TODO`
 
 ## Code Style
 
