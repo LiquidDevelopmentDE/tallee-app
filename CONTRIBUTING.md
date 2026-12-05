@@ -48,7 +48,7 @@ Examples:
 
 To automatically check and apply the commit rules, you can use the git hooks in the .githooks directory.
 
-- `commit-msg`: Checks the commit format.
+- `commit-msg-check`: Checks the commit format.
 - `prepare-commit-msg` Adds `Refs: #<issue>` to the commit footer.
 
 To enable the hooks, clone them to your local `.git/hooks` directory:
