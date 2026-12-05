@@ -59,7 +59,7 @@ void main() async {
           ? 'testing'
           : 'development';
 
-      // disabled because not supported by glitchtip
+      // disabled because not supported by  glitchtip
       options.enableAutoSessionTracking = false;
 
       options.beforeSend = (event, hint) {
