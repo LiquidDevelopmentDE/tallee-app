@@ -42777,12 +42777,12 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.''',
   );
 
-/// tallee 0.3.1+781
+/// tallee 0.3.1+782
 const _tallee = Package(
     name: 'tallee',
     description: 'Tracking App for Card Games',
     authors: [],
-    version: '0.3.1+781',
+    version: '0.3.1+782',
     spdxIdentifiers: [],
     isMarkdown: false,
     isSdk: false,
