@@ -8,6 +8,27 @@
 
 `<insert styling guidelines here>`
 
+## Branch Guidelines
+
+Branch names follow the pattern `<type>/<issue>-<short-description>`:
+
+```
+feature/123-new-ruleset
+```
+
+- **type**: matches the issue's `Type/…` label:
+  - `bug`: defects in existing functionality
+  - `dependencies`: dependency updates
+  - `documentation`: READMEs, code comments, guides
+  - `enhancement`: improvements to existing features
+  - `feature`: new functionality
+  - `hotfix`: urgent fixes for production
+  - `refactoring`: refactoring without new functionality
+  - `setup`: project configuration, tooling, infrastructure
+  - `testing`: tests
+- **issue** (optional): the issue number; the branch is then linked to the issue automatically
+- **short-description**: lowercase ASCII letters (a-z), digits and hyphens
+
 ## Commit Guidelines
 
 We follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):
@@ -44,14 +65,15 @@ Examples:
 - `fix(statistics): correct win rate calculation for teams`
 - `refactor(statistics)!: change structure of player stats`
 
-### Git hooks
+## Git hooks
 
-To automatically check and apply the commit rules, you can use the git hooks in the .githooks directory.
+The `.githooks` directory contains hooks that check and apply these guidelines locally:
 
-- `commit-msg`: Checks the commit format.
-- `prepare-commit-msg`: Adds `Refs: #<issue>` to the commit footer.
+- `commit-msg`: checks the commit message format
+- `prepare-commit-msg`: adds `Refs: #<issue>` to the commit footer, based on the branch name
+- `pre-push`: checks the branch name when pushing a new branch
 
-To enable the hooks, clone them to your local `.git/hooks` directory:
+To enable the hooks, point git to this directory once per clone:
 
 ```
 git config core.hooksPath .githooks
