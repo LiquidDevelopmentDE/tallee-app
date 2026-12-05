@@ -6,7 +6,7 @@ import 'package:showcaseview/showcaseview.dart';
 import 'package:tallee/core/common.dart';
 import 'package:tallee/core/constants/constants.dart';
 import 'package:tallee/core/extensions/extensions.dart';
-import 'package:tallee/core/fuzzy_score.dart';
+import 'package:tallee/core/search_score.dart';
 import 'package:tallee/core/theme/app_spacing.dart';
 import 'package:tallee/data/db/database.dart';
 import 'package:tallee/data/models/models.dart';
@@ -286,18 +286,18 @@ class _GameViewState extends State<GameView> with RouteAware {
           double maxScore = 0;
 
           // Check game name
-          maxScore = max(maxScore, fuzzyScore(game.name, query));
+          maxScore = max(maxScore, searchScore(game.name, query));
 
           // Check game description
-          maxScore = max(maxScore, fuzzyScore(game.description, query));
+          maxScore = max(maxScore, searchScore(game.description, query));
 
           // Check ruleset name
           maxScore = max(
             maxScore,
-            fuzzyScore(game.ruleset.toLocalizedString(context), query),
+            searchScore(game.ruleset.toLocalizedString(context), query),
           );
 
-          if (maxScore >= FUZZY_SEARCH_THRESHOLD) {
+          if (maxScore > 0) {
             scoredGames.add((game: game, score: maxScore));
           }
         }

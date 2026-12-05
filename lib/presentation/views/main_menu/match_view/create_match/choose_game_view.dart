@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:tallee/core/constants/constants.dart';
 import 'package:tallee/core/extensions/extensions.dart';
-import 'package:tallee/core/fuzzy_score.dart';
+import 'package:tallee/core/search_score.dart';
 import 'package:tallee/data/db/database.dart';
 import 'package:tallee/data/models/models.dart';
 import 'package:tallee/l10n/generated/app_localizations.dart';
@@ -231,12 +231,12 @@ class _ChooseGameViewState extends State<ChooseGameView> {
         double maxScore = 0;
 
         // Check name
-        maxScore = max(maxScore, fuzzyScore(game.name, query));
+        maxScore = max(maxScore, searchScore(game.name, query));
 
         // Check description
-        maxScore = max(maxScore, fuzzyScore(game.description, query));
+        maxScore = max(maxScore, searchScore(game.description, query));
 
-        if (maxScore >= FUZZY_SEARCH_THRESHOLD) {
+        if (maxScore > 0) {
           scoredGames.add((game: game, score: maxScore));
         }
       }

@@ -9,7 +9,7 @@ import 'package:tallee/core/common.dart';
 import 'package:tallee/core/constants/configs.dart';
 import 'package:tallee/core/constants/constants.dart';
 import 'package:tallee/core/extensions/extensions.dart';
-import 'package:tallee/core/fuzzy_score.dart';
+import 'package:tallee/core/search_score.dart';
 import 'package:tallee/core/theme/app_colors.dart';
 import 'package:tallee/core/theme/app_spacing.dart';
 import 'package:tallee/data/db/database.dart';
@@ -444,32 +444,32 @@ class _MatchViewState extends State<MatchView> {
           double maxScore = 0;
 
           // Check match name
-          maxScore = max(maxScore, fuzzyScore(match.name, query));
+          maxScore = max(maxScore, searchScore(match.name, query));
 
           // Check game name
-          maxScore = max(maxScore, fuzzyScore(match.game.name, query));
+          maxScore = max(maxScore, searchScore(match.game.name, query));
 
           // Check group name
           if (match.group != null) {
-            maxScore = max(maxScore, fuzzyScore(match.group!.name, query));
+            maxScore = max(maxScore, searchScore(match.group!.name, query));
           }
 
           // Check player names
           for (final player in match.players) {
             maxScore = max(
               maxScore,
-              fuzzyScore('${player.name} #${player.nameCount}', query),
+              searchScore('${player.name} #${player.nameCount}', query),
             );
           }
 
           // Check team names
           if (match.teams != null) {
             for (final team in match.teams!) {
-              maxScore = max(maxScore, fuzzyScore(team.name, query));
+              maxScore = max(maxScore, searchScore(team.name, query));
             }
           }
 
-          if (maxScore >= FUZZY_SEARCH_THRESHOLD) {
+          if (maxScore > 0) {
             scoredMatches.add((match: match, score: maxScore));
           }
         }
