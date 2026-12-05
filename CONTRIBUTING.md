@@ -44,7 +44,14 @@ Examples:
 - `fix(statistics): correct win rate calculation for teams`
 - `refactor(statistics)!: change structure of player stats`
 
-A `commit-msg` hook checks this format locally. Enable it once per clone:
+### Git hooks
+
+To automatically check and apply the commit rules, you can use the git hooks in the .githooks directory.
+
+- `commit-msg`: Checks the commit format.
+- `prepare-commit-msg` Adds `Refs: #<issue>` to the commit footer.
+
+To enable the hooks, clone them to your local `.git/hooks` directory:
 
 ```
 git config core.hooksPath .githooks
